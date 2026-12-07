@@ -1,19 +1,19 @@
-orderan = []
+orderan = [] #menyimpan pesanan
 
 while True:
     # menunjukan screen pertama
     print("SELAMAT DATANG DI SELF ORDER CAFE MINANG")
     print("=====MENU=====")
     print("1. List Menu")
-    print("2. Daftar Pesanan Saat Ini")
-    print("3. Edit Pesanan")
+    print("2. Pesanan Saat Ini")
+    print("3. Checkout")
     print("4. Exit")
     menu=input("Pilih (1-4): ")
 
     if(menu.isnumeric() == False):
         print("Masukkan Angka: ")
         continue
-    if menu >= "5":
+    if menu not in ["1", "2", "3", "4"]:
         print("Masukkan Angka 1-4: ")
         continue
 
@@ -76,10 +76,10 @@ while True:
             if menu1 == "3":
                 while True:
                     print("=====MENU COMBO=====")
-                    print("1. Nasi Goreng + Teh Manis - Rp 18.000")
-                    print("2. Mie Goreng + Kopi - Rp 17.000")
-                    print("3. Ayam Bakar + Jus Jeruk - Rp 28.000")
-                    print("4. Kentang Goreng + Air Mineral - Rp 20.000")
+                    print("1. Kombo spesial (Nasi Goreng + Teh Manis) - Rp 18.000")
+                    print("2. Kombo panas (Mie Goreng + Kopi) - Rp 17.000")
+                    print("3. Kombo manis (Ayam Bakar + Jus Jeruk) - Rp 28.000")
+                    print("4. kombo hebat (Kentang Goreng + Air Mineral) - Rp 20.000")
                     print("5. Kembali ke menu utama ")
                     menu_combo = input("Pilih menu combo (1-5): ")
                     if(menu_combo.isnumeric() == False):
@@ -145,7 +145,53 @@ while True:
                         break
 
         case "2":
-            if len(orderan) == 0:
-                print("Belum ada pesanan.")
-            else:
-                print(f"Daftar Pesanan Saat Ini: {orderan}")
+            while True:
+                if len(orderan) == 0:
+                    print("Belum ada pesanan.")
+                    break
+
+                jumlah = {} #menyimpan jumlah pesanan per item
+                total = 0
+                for item in orderan:
+                    harga = item.split(" - Rp ")[1]
+                    total += int(harga.replace(".", ""))
+                    jumlah[item] = jumlah.get(item, 0) + 1
+
+                diskon = min((total - 1) // 100000 * 5, 20)
+                potongan = total * diskon // 100
+                bayar = total - potongan
+
+                print("=====PESANAN SAAT INI=====")
+                print("(lebih dari 100rb diskon 5%, lebih dari 200rb diskon 10%, maks. 20%)")
+                daftar = list(jumlah)   # daftar menu tanpa duplikat
+                for nomor, item in enumerate(daftar, start=1):
+                    nama = item.split(" - Rp ")[0]
+                    print(f"{nomor}. {nama} - {jumlah[item]}")
+
+                print("--------------------------")
+                if diskon > 0:
+                    print(f"Subtotal: Rp {total:,}".replace(",", "."))
+                    print(f"Diskon {diskon}%: -Rp {potongan:,}".replace(",", "."))
+                print(f"Total: Rp {bayar:,}".replace(",", "."))
+
+                # edit pesanan
+                pilih = input("Pilih nomor pesanan untuk diedit (0 = kembali): ")
+                if pilih == "0":
+                    break
+                if not pilih.isdecimal() or not 1 <= int(pilih) <= len(daftar):
+                    print("Nomor tidak ada.")
+                    continue
+
+                dipilih = daftar[int(pilih) - 1]
+                baru = input("Jumlah baru (0 = hapus, maks. 100): ")
+                if not baru.isdecimal() or int(baru) > 100:
+                    print("Masukkan angka 0-100.")
+                    continue
+
+                # susun ulang isi orderan sesuai jumlah baru
+                jumlah[dipilih] = int(baru)
+                orderan.clear()
+                for item, qty in jumlah.items():
+                    orderan += [item] * qty
+
+                print("Pesanan berhasil diubah.")
