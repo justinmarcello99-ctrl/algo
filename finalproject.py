@@ -1,5 +1,7 @@
 orderan = [] #menyimpan pesanan
 
+
+
 while True:
     # menunjukan screen pertama
     print("SELAMAT DATANG DI SELF ORDER CAFE MINANG")
@@ -195,3 +197,10 @@ while True:
                     orderan += [item] * qty
 
                 print("Pesanan berhasil diubah.")
+
+        # case "3":
+
+
+        case "4":
+            print("Terima kasih telah menggunakan layanan kami.")
+            break
