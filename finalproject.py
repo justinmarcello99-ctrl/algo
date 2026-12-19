@@ -1,206 +1,314 @@
-orderan = [] #menyimpan pesanan
+import random
+from datetime import datetime
+
+FILE_STRUK = "struk.txt"
+FILE_RIWAYAT = "riwayat.txt"
+
+MENU = {
+    "makanan": [
+        {"nama": "Nasi Goreng", "label": "Nasi Goreng", "harga": 15000},
+        {"nama": "Mie Goreng", "label": "Mie Goreng", "harga": 12000},
+        {"nama": "Ayam Bakar", "label": "Ayam Bakar", "harga": 20000},
+        {"nama": "Kentang Goreng", "label": "Kentang Goreng", "harga": 18000},
+    ],
+    "minuman": [
+        {"nama": "Teh Manis", "label": "Teh Manis", "harga": 5000},
+        {"nama": "Kopi", "label": "Kopi", "harga": 7000},
+        {"nama": "Jus Jeruk", "label": "Jus Jeruk", "harga": 10000},
+        {"nama": "Air Mineral", "label": "Air Mineral", "harga": 3000},
+    ],
+    "combo": [
+        {
+            "nama": "Nasi Goreng + Teh Manis",
+            "label": "Kombo Spesial (Nasi Goreng + Teh Manis)",
+            "harga": 18000,
+        },
+        {
+            "nama": "Mie Goreng + Kopi",
+            "label": "Kombo Panas (Mie Goreng + Kopi)",
+            "harga": 17000,
+        },
+        {
+            "nama": "Ayam Bakar + Jus Jeruk",
+            "label": "Kombo Manis (Ayam Bakar + Jus Jeruk)",
+            "harga": 28000,
+        },
+        {
+            "nama": "Kentang Goreng + Air Mineral",
+            "label": "Kombo Hebat (Kentang Goreng + Air Mineral)",
+            "harga": 20000,
+        },
+    ],
+}
+
+SEMUA_MENU = MENU["makanan"] + MENU["minuman"] + MENU["combo"]
 
 
-
-while True:
-    # menunjukan screen pertama
-    print("SELAMAT DATANG DI SELF ORDER CAFE MINANG")
-    print("=====MENU=====")
-    print("1. List Menu")
-    print("2. Pesanan Saat Ini")
-    print("3. Checkout")
-    print("4. Exit")
-    menu=input("Pilih (1-4): ")
-
-    if(menu.isnumeric() == False):
-        print("Masukkan Angka: ")
-        continue
-    if menu not in ["1", "2", "3", "4"]:
-        print("Masukkan Angka 1-4: ")
-        continue
-
-    match menu:
-        case "1":
-            menu1 = input("Setiap kelipatan 100.000 pelanggan akan mendapatkan diskon 5% dengan maksimal diskon 20%\n1. Makanan\n2. Minuman\n3. combo\n4. Tampilkan semua\nPilih (1-4): ")
-            if(menu1.isnumeric() == False):
-                print("Masukkan Angka: ")
-                continue
-            # makanan
-            if menu1 == "1":
-                while True:
-                    print("=====MENU MAKANAN=====")
-                    print("1. Nasi Goreng - Rp 15.000")
-                    print("2. Mie Goreng - Rp 12.000")
-                    print("3. Ayam Bakar - Rp 20.000")
-                    print("4. Kentang goreng - Rp 18.000")
-                    print("5. Kembali ke menu utama ")
-                    menu_makanan = input("Pilih menu makanan (1-5): ")
-                    if(menu_makanan.isnumeric() == False):
-                        print("Masukkan Angka: ")
-                        continue
-                    if menu_makanan == "1":
-                        orderan.append("Nasi Goreng - Rp 15.000")
-                    elif menu_makanan == "2":
-                        orderan.append("Mie Goreng - Rp 12.000")
-                    elif menu_makanan == "3":
-                        orderan.append("Ayam Bakar - Rp 20.000")
-                    elif menu_makanan == "4":
-                        orderan.append("Kentang goreng - Rp 18.000")
-                    elif menu_makanan == "5":
-                        break
-                
-
-            # minuman
-            if menu1 == "2":
-                while True:
-                    print("=====MENU MINUMAN=====")
-                    print("1. Teh Manis - Rp 5.000")
-                    print("2. Kopi - Rp 7.000")
-                    print("3. Jus Jeruk - Rp 10.000")
-                    print("4. Air Mineral - Rp 3.000")
-                    print("5. Kembali ke menu utama ")
-                    menu_minuman = input("Pilih menu minuman (1-5): ")
-                    if(menu_minuman.isnumeric() == False):
-                        print("Masukkan Angka: ")
-                        continue
-                    if menu_minuman == "1":
-                        orderan.append("Teh Manis - Rp 5.000")
-                    elif menu_minuman == "2":
-                        orderan.append("Kopi - Rp 7.000")
-                    elif menu_minuman == "3":
-                        orderan.append("Jus Jeruk - Rp 10.000")
-                    elif menu_minuman == "4":
-                        orderan.append("Air Mineral - Rp 3.000")
-                    elif menu_minuman == "5":
-                        break
-
-            # combo
-            if menu1 == "3":
-                while True:
-                    print("=====MENU COMBO=====")
-                    print("1. Kombo spesial (Nasi Goreng + Teh Manis) - Rp 18.000")
-                    print("2. Kombo panas (Mie Goreng + Kopi) - Rp 17.000")
-                    print("3. Kombo manis (Ayam Bakar + Jus Jeruk) - Rp 28.000")
-                    print("4. kombo hebat (Kentang Goreng + Air Mineral) - Rp 20.000")
-                    print("5. Kembali ke menu utama ")
-                    menu_combo = input("Pilih menu combo (1-5): ")
-                    if(menu_combo.isnumeric() == False):
-                        print("Masukkan Angka: ")
-                        continue
-                    if menu_combo == "1":
-                        orderan.append("Nasi Goreng + Teh Manis - Rp 18.000")
-                    elif menu_combo == "2":
-                        orderan.append("Mie Goreng + Kopi - Rp 17.000")
-                    elif menu_combo == "3":
-                        orderan.append("Ayam Bakar + Jus Jeruk - Rp 28.000")
-                    elif menu_combo == "4":
-                        orderan.append("Kentang Goreng + Air Mineral - Rp 20.000")
-                    elif menu_combo == "5":
-                        break
-
-                # tampilkan semua menu
-            if menu1 == "4":
-                while True:
-                    print("=====SEMUA MENU=====")
-                    print("1. Nasi Goreng - Rp 15.000")
-                    print("2. Mie Goreng - Rp 12.000")
-                    print("3. Ayam Bakar - Rp 20.000")
-                    print("4. Kentang goreng - Rp 18.000")
-                    print("5. Teh Manis - Rp 5.000")
-                    print("6. Kopi - Rp 7.000")
-                    print("7. Jus Jeruk - Rp 10.000")
-                    print("8. Air Mineral - Rp 3.000")
-                    print("9. Nasi Goreng + Teh Manis - Rp 18.000")
-                    print("10. Mie Goreng + Kopi - Rp 17.000")
-                    print("11. Ayam Bakar + Jus Jeruk - Rp 28.000")
-                    print("12. Kentang Goreng + Air Mineral - Rp 20.000")
-                    print("13. Kembali ke menu utama ")
-                    menu_semua = input("Pilih menu (1-13): ")
-                    if(menu_semua.isnumeric() == False):
-                        print("Masukkan Angka: ")
-                        continue
-                    if menu_semua == "1":
-                        orderan.append("Nasi Goreng - Rp 15.000")
-                    elif menu_semua == "2":
-                        orderan.append("Mie Goreng - Rp 12.000")
-                    elif menu_semua == "3":
-                        orderan.append("Ayam Bakar - Rp 20.000")
-                    elif menu_semua == "4":
-                        orderan.append("Kentang goreng - Rp 18.000")
-                    elif menu_semua == "5":
-                        orderan.append("Teh Manis - Rp 5.000")
-                    elif menu_semua == "6":
-                        orderan.append("Kopi - Rp 7.000")
-                    elif menu_semua == "7":
-                        orderan.append("Jus Jeruk - Rp 10.000")
-                    elif menu_semua == "8":
-                        orderan.append("Air Mineral - Rp 3.000")
-                    elif menu_semua == "9":
-                        orderan.append("Nasi Goreng + Teh Manis - Rp 18.000")
-                    elif menu_semua == "10":
-                        orderan.append("Mie Goreng + Kopi - Rp 17.000")
-                    elif menu_semua == "11":
-                        orderan.append("Ayam Bakar + Jus Jeruk - Rp 28.000")
-                    elif menu_semua == "12":
-                        orderan.append("Kentang Goreng + Air Mineral - Rp 20.000")
-                    elif menu_semua == "13":
-                        break
-
-        case "2":
-            while True:
-                if len(orderan) == 0:
-                    print("Belum ada pesanan.")
-                    break
-
-                jumlah = {} #menyimpan jumlah pesanan per item
-                total = 0
-                for item in orderan:
-                    harga = item.split(" - Rp ")[1]
-                    total += int(harga.replace(".", ""))
-                    jumlah[item] = jumlah.get(item, 0) + 1
-
-                diskon = min((total - 1) // 100000 * 5, 20)
-                potongan = total * diskon // 100
-                bayar = total - potongan
-
-                print("=====PESANAN SAAT INI=====")
-                print("(lebih dari 100rb diskon 5%, lebih dari 200rb diskon 10%, maks. 20%)")
-                daftar = list(jumlah)   # daftar menu tanpa duplikat
-                for nomor, item in enumerate(daftar, start=1):
-                    nama = item.split(" - Rp ")[0]
-                    print(f"{nomor}. {nama} - {jumlah[item]}")
-
-                print("--------------------------")
-                if diskon > 0:
-                    print(f"Subtotal: Rp {total:,}".replace(",", "."))
-                    print(f"Diskon {diskon}%: -Rp {potongan:,}".replace(",", "."))
-                print(f"Total: Rp {bayar:,}".replace(",", "."))
-
-                # edit pesanan
-                pilih = input("Pilih nomor pesanan untuk diedit (0 = kembali): ")
-                if pilih == "0":
-                    break
-                if not pilih.isdecimal() or not 1 <= int(pilih) <= len(daftar):
-                    print("Nomor tidak ada.")
-                    continue
-
-                dipilih = daftar[int(pilih) - 1]
-                baru = input("Jumlah baru (0 = hapus, maks. 100): ")
-                if not baru.isdecimal() or int(baru) > 100:
-                    print("Masukkan angka 0-100.")
-                    continue
-
-                # susun ulang isi orderan sesuai jumlah baru
-                jumlah[dipilih] = int(baru)
-                orderan.clear()
-                for item, qty in jumlah.items():
-                    orderan += [item] * qty
-
-                print("Pesanan berhasil diubah.")
-
-        # case "3":
+def format_rupiah(nominal):
+    return f"Rp {nominal:,}".replace(",", ".")
 
 
-        case "4":
-            print("Terima kasih telah menggunakan layanan kami.")
+def is_angka(teks):
+    return teks.isascii() and teks.isdigit()
+
+
+def ambil_id_riwayat():
+    id_terpakai = set()
+    try:
+        with open(FILE_RIWAYAT, "r", encoding="utf-8") as f:
+            for baris in f:
+                if baris.startswith("ID Pesanan  : "):
+                    id_terpakai.add(baris.split(": ", 1)[1].strip())
+    except FileNotFoundError:
+        pass
+    return id_terpakai
+
+
+def buat_id_pesanan(lama=None):
+    id_terpakai = ambil_id_riwayat()
+    if lama:
+        id_terpakai.add(lama)
+
+    for _ in range(100):
+        baru = f"ORD-{random.randint(1000, 9999)}"
+        if baru not in id_terpakai:
+            return baru
+
+    return f"ORD-{datetime.now().strftime('%Y%m%d%H%M%S')}"
+
+
+def hitung_pesanan(orderan):
+    total = sum(data["harga"] * data["qty"] for data in orderan.values())
+    # Setiap kelipatan Rp 100.000 diskon 5%, maksimal 20%.
+    # Jika aturan harus LEBIH DARI Rp 100.000, ganti ke: (total - 1) // 100000 * 5
+    diskon = min((total // 100000) * 5, 20) if total > 0 else 0
+    potongan = total * diskon // 100
+    bayar = total - potongan
+    daftar = list(orderan.keys())
+    return daftar, total, diskon, potongan, bayar
+
+
+def tampilkan_ringkasan(orderan, judul, id_pesanan):
+    daftar, total, diskon, potongan, bayar = hitung_pesanan(orderan)
+
+    print(f"\n====={judul}=====")
+    print(f"ID Pesanan  : {id_pesanan}")
+    print("(Setiap kelipatan Rp 100.000 diskon 5%, maks. 20%)")
+    for nomor, nama in enumerate(daftar, start=1):
+        data = orderan[nama]
+        subtotal_item = data["harga"] * data["qty"]
+        print(f"{nomor}. {nama} x{data['qty']} - {format_rupiah(subtotal_item)}")
+
+    print("--------------------------")
+    if diskon > 0:
+        label_diskon = f"Diskon {diskon}%"
+        print(f"Subtotal    : {format_rupiah(total)}")
+        print(f"{label_diskon:<12}: -{format_rupiah(potongan)}")
+    print(f"Total       : {format_rupiah(bayar)}")
+    return daftar
+
+
+def simpan_struk(orderan, id_pesanan, waktu_checkout=None):
+    if not orderan:
+        with open(FILE_STRUK, "w", encoding="utf-8") as f:
+            f.write("Belum ada pesanan.\n")
+        return ""
+
+    daftar, total, diskon, potongan, bayar = hitung_pesanan(orderan)
+
+    baris_struk = [
+        "===== STRUK CAFE MINANG =====",
+        f"ID Pesanan  : {id_pesanan}",
+    ]
+    if waktu_checkout:
+        baris_struk.append(f"Waktu       : {waktu_checkout}")
+    baris_struk.append("-----------------------------")
+
+    for nomor, nama in enumerate(daftar, start=1):
+        data = orderan[nama]
+        baris_struk.append(
+            f"{nomor}. {nama} x{data['qty']} - "
+            f"{format_rupiah(data['harga'] * data['qty'])}"
+        )
+
+    baris_struk.append("-----------------------------")
+    if diskon > 0:
+        label_diskon = f"Diskon {diskon}%"
+        baris_struk.append(f"Subtotal    : {format_rupiah(total)}")
+        baris_struk.append(f"{label_diskon:<12}: -{format_rupiah(potongan)}")
+    baris_struk.append(f"Total       : {format_rupiah(bayar)}")
+    baris_struk.append("=============================")
+
+    isi_struk = "\n".join(baris_struk) + "\n"
+    with open(FILE_STRUK, "w", encoding="utf-8") as f:
+        f.write(isi_struk)
+    return isi_struk
+
+
+def simpan_riwayat(isi_struk):
+    with open(FILE_RIWAYAT, "a", encoding="utf-8") as f:
+        f.write(isi_struk)
+        f.write("\n")
+
+
+def tambah_pesanan(orderan, item, id_pesanan):
+    nama = item["nama"]
+    if nama in orderan:
+        if orderan[nama]["qty"] >= 100:
+            print("Maksimal 100 porsi per item.")
+            return
+        orderan[nama]["qty"] += 1
+    else:
+        orderan[nama] = {"harga": item["harga"], "qty": 1}
+
+    simpan_struk(orderan, id_pesanan)
+    print(f"'{nama}' ditambahkan (disimpan ke {FILE_STRUK}).")
+
+
+def pilih_menu(judul, daftar_item, orderan, id_pesanan):
+    while True:
+        print(f"\n====={judul}=====")
+        for nomor, item in enumerate(daftar_item, start=1):
+            print(f"{nomor}. {item['label']} - {format_rupiah(item['harga'])}")
+        kembali = len(daftar_item) + 1
+        print(f"{kembali}. Kembali ke menu kategori")
+
+        pilihan = input(f"Pilih menu (1-{kembali}): ").strip()
+        if not is_angka(pilihan):
+            print("Masukkan angka yang valid.")
+            continue
+
+        angka = int(pilihan)
+        if angka == kembali:
             break
+        if 1 <= angka <= len(daftar_item):
+            tambah_pesanan(orderan, daftar_item[angka - 1], id_pesanan)
+        else:
+            print(f"Masukkan angka 1-{kembali}.")
+
+
+def menu_list(orderan, id_pesanan):
+    while True:
+        print("\nSetiap kelipatan Rp 100.000 akan mendapatkan diskon 5% (maks. 20%)")
+        print("1. Makanan")
+        print("2. Minuman")
+        print("3. Combo")
+        print("4. Tampilkan semua")
+        print("5. Kembali ke menu utama")
+        menu1 = input("Pilih (1-5): ").strip()
+
+        if not is_angka(menu1) or menu1 not in ["1", "2", "3", "4", "5"]:
+            print("Masukkan angka 1-5.")
+            continue
+
+        if menu1 == "1":
+            pilih_menu("MENU MAKANAN", MENU["makanan"], orderan, id_pesanan)
+        elif menu1 == "2":
+            pilih_menu("MENU MINUMAN", MENU["minuman"], orderan, id_pesanan)
+        elif menu1 == "3":
+            pilih_menu("MENU COMBO", MENU["combo"], orderan, id_pesanan)
+        elif menu1 == "4":
+            pilih_menu("SEMUA MENU", SEMUA_MENU, orderan, id_pesanan)
+        elif menu1 == "5":
+            break
+
+
+def menu_pesanan(orderan, id_pesanan):
+    while True:
+        if not orderan:
+            print("\nBelum ada pesanan.")
+            break
+
+        daftar = tampilkan_ringkasan(orderan, "PESANAN SAAT INI", id_pesanan)
+
+        pilih = input("Pilih nomor pesanan untuk diedit (0 = kembali): ").strip()
+        if pilih == "0":
+            break
+        if not is_angka(pilih) or not (1 <= int(pilih) <= len(daftar)):
+            print("Nomor tidak ada.")
+            continue
+
+        nama_dipilih = daftar[int(pilih) - 1]
+        baru = input(
+            f"Jumlah baru untuk '{nama_dipilih}' (0 = hapus, maks. 100): "
+        ).strip()
+        if not is_angka(baru) or int(baru) > 100:
+            print("Masukkan angka 0-100.")
+            continue
+
+        qty_baru = int(baru)
+        if qty_baru == 0:
+            del orderan[nama_dipilih]
+            print(f"'{nama_dipilih}' dihapus dari pesanan.")
+        else:
+            orderan[nama_dipilih]["qty"] = qty_baru
+            print("Pesanan berhasil diubah.")
+
+        simpan_struk(orderan, id_pesanan)
+
+
+def menu_checkout(orderan, id_pesanan):
+    if not orderan:
+        print("\nBelum ada pesanan untuk checkout.")
+        return id_pesanan
+
+    tampilkan_ringkasan(orderan, "KONFIRMASI CHECKOUT", id_pesanan)
+
+    while True:
+        konfirmasi = input("Selesaikan pesanan dan print struk? (Y/N): ").strip().upper()
+
+        if konfirmasi == "N":
+            print("Checkout dibatalkan. Kamu masih bisa menambah atau mengedit pesanan.")
+            return id_pesanan
+
+        if konfirmasi == "Y":
+            waktu_checkout = datetime.now().strftime("%d-%m-%Y %H:%M:%S")
+            isi_struk = simpan_struk(orderan, id_pesanan, waktu_checkout)
+            simpan_riwayat(isi_struk)
+
+            # Print struk lengkap langsung di output Python
+            print("\n" + isi_struk, end="")
+            print(
+                f"Orderan selesai! Struk sudah ditampilkan di atas, "
+                f"disimpan ke {FILE_STRUK}, dan diarsipkan ke {FILE_RIWAYAT}."
+            )
+
+            orderan.clear()
+            id_pesanan_baru = buat_id_pesanan(id_pesanan)
+            print(f"Memulai orderan baru (ID berikutnya: {id_pesanan_baru}).")
+            return id_pesanan_baru
+
+        print("Masukkan Y atau N.")
+
+
+def main():
+    orderan = {}
+    id_pesanan = buat_id_pesanan()
+
+    while True:
+        print("\nSELAMAT DATANG DI SELF ORDER CAFE MINANG")
+        print("=====MENU=====")
+        print("1. List Menu")
+        print("2. Pesanan Saat Ini")
+        print("3. Checkout (Print Struk)")
+        print("4. Exit")
+        menu = input("Pilih (1-4): ").strip()
+
+        if not is_angka(menu) or menu not in ["1", "2", "3", "4"]:
+            print("Masukkan angka 1-4.")
+            continue
+
+        match menu:
+            case "1":
+                menu_list(orderan, id_pesanan)
+            case "2":
+                menu_pesanan(orderan, id_pesanan)
+            case "3":
+                id_pesanan = menu_checkout(orderan, id_pesanan)
+            case "4":
+                print("Terima kasih telah menggunakan layanan kami.")
+                break
+
+
+if __name__ == "__main__":
+    main()
